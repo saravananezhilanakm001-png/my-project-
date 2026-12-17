@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DecisionLab Pro | Nehru Institute of Technology</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;scroll-behavior:smooth}
+body{background:#fff;color:#17233c;line-height:1.7}
+header{background:linear-gradient(120deg,#09152f,#142e68);color:white;padding:42px 7%;border-bottom:4px solid #3479ce}
+header h1{font-size:40px;letter-spacing:1px;margin:8px 0}
+header p{color:#d6e6ff}
+.college-name{font-size:20px;font-weight:bold;color:white;margin-bottom:8px;letter-spacing:1px}
+.project-label{display:inline-block;background:#ffffff18;border:1px solid #ffffff60;padding:6px 15px;border-radius:30px;margin-top:14px;font-size:13px;letter-spacing:1px}
+nav{background:#101b35;padding:16px 7%;display:flex;flex-wrap:wrap;gap:25px;position:sticky;top:0;z-index:100;box-shadow:0 5px 18px #0002}
+nav a{color:white;text-decoration:none;font-weight:bold;font-size:14px;transition:.3s}
+nav a:hover{color:#60a5fa}
+.container{max-width:1200px;width:92%;margin:35px auto}
+.hero{background:linear-gradient(120deg,#142b50,#2455a4,#3479ce);color:white;padding:45px;border-radius:20px;margin-bottom:30px;box-shadow:0 12px 30px #183d7925;position:relative;overflow:hidden}
+.hero h2{color:white;font-size:30px;margin-bottom:12px}
+.hero p{color:#e8f1ff}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:30px;margin-bottom:30px;box-shadow:0 5px 20px rgba(15,35,70,.07);transition:.3s ease}
+.card:hover{box-shadow:0 12px 28px rgba(37,99,235,.10)}
+h2{color:#14264a;margin-bottom:18px;font-size:25px;border-left:5px solid #3479ce;padding-left:12px}
+h3{color:#294d83;margin:18px 0 10px}
+.device-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.device{background:linear-gradient(145deg,#fff,#f8fbff);border:1px solid #e1e9f5;padding:22px;border-radius:16px;transition:transform .35s ease,box-shadow .35s ease}
+.device:hover{transform:translateY(-9px);box-shadow:0 15px 30px rgba(37,99,235,.16);border-color:#93b9f3}
+.device h3{margin-top:0;color:#14264a;font-size:17px}
+.price{color:#087849;font-size:23px;font-weight:bold;margin:10px 0}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;margin:7px 0 14px;font-size:15px;background:#fff;color:#17233c;transition:.2s}
+input:focus,select:focus{outline:none;border-color:#3479ce;box-shadow:0 0 0 3px #3479ce20}
+button{background:linear-gradient(120deg,#2563eb,#1d4ed8);color:white;border:0;border-radius:9px;padding:12px 19px;cursor:pointer;margin:5px 3px;font-weight:bold;transition:.3s ease}
+button:hover{background:linear-gradient(120deg,#142e68,#2455a4);transform:translateY(-3px);box-shadow:0 7px 17px #2563eb35}
+.result{background:#f8fbff;border:1px solid #dbe7f7;border-radius:13px;padding:20px;margin-top:20px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:15px 0;background:white}
+th,td{border:1px solid #d5e0f0;padding:12px;text-align:center}
+th{background:#eaf1ff;color:#173f80}
+tr:hover{background:#f5f8ff}
+.formula{background:#f0f6ff;border-left:5px solid #3479ce;padding:17px;border-radius:9px;margin:15px 0;overflow-wrap:anywhere}
+canvas{display:block;width:100%;max-width:750px;height:320px;margin-top:20px;background:white;border:1px solid #e2e8f0;border-radius:13px}
+.small{color:#64748b;font-size:13px}
+.college-card{background:linear-gradient(120deg,#101b35,#203f76);color:white;border-radius:20px;padding:32px;margin-top:20px;box-shadow:0 12px 28px #101b3525}
+.college-card h2,.college-card h3{color:white;border-color:#60a5fa}
+.college-card p{color:#e0ebff}
+.faculty{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:17px;margin-top:20px}
+.faculty div{background:#ffffff15;padding:20px;border:1px solid #ffffff40;border-radius:12px;transition:.3s}
+.faculty div:hover{background:#ffffff25;transform:translateY(-5px)}
+.faculty h3{margin-top:0;font-size:17px}
+.group-details{margin-top:22px;max-width:430px;padding:20px 25px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.35);border-radius:12px;text-align:left}
+.group-details h2{color:white;font-size:22px;border-left:4px solid #60a5fa;padding-left:12px;margin-bottom:15px}
+.group-details h3{color:white;font-size:17px;margin:10px 0}
+.group-details ul{padding-left:25px;color:#e0ebff;line-height:2}
+.group-details li{font-size:15px}
+footer{background:#09152f;color:white;text-align:center;padding:35px 15px;margin-top:40px;border-top:4px solid #3479ce}
+footer h3{color:white;font-size:23px}
+footer p{color:#d6e6ff}
+footer .small{color:#a9bedc}
+@media(max-width:600px){
+ header{padding:28px 5%}header h1{font-size:29px}.college-name{font-size:16px}
+ .card{padding:18px}.hero{padding:25px}.hero h2{font-size:24px}
+ nav{gap:13px;padding:14px 5%}nav a{font-size:12px}
+ th,td{font-size:12px;padding:7px}.college-card{padding:22px}
+}
+</style>
+</head>
+<body>
+<header>
+<p class="college-name">NEHRU INSTITUTE OF TECHNOLOGY</p>
+<p>Department of Information Technology</p>
+<h1>DecisionLab Pro</h1>
+<p>Smart Mathematical Decision Making System</p>
+<p>Calculus for Engineers | B.Tech Information Technology</p>
+<span class="project-label">MATHEMATICS MINI PROJECT</span>
+</header>
+<nav>
+<a href="#home">Home</a><a href="#devices">Devices</a><a href="#calculator">Calculator</a><a href="#calculus">Calculus</a><a href="#about">About</a><a href="#college">College</a>
+</nav>
+<div class="container">
+<section id="home" class="hero">
+<h2>Welcome to DecisionLab Pro</h2>
+<p>A mathematical decision support system to compare smartphones, laptops, tablets and smart devices.</p>
+<p>Using weighted decision analysis and mathematical optimization to identify the best alternative.</p><br>
+<b>Project Title:</b> Decision Making Using Mathematical Concepts
+</section>
+
+<section id="devices" class="card">
+<h2>15 Real-World Device Comparison</h2>
+<p>Select any device and add it to the calculator.</p>
+<h3>Smartphones</h3><div class="device-grid" id="mobiles"></div>
+<h3>Laptops</h3><div class="device-grid" id="laptops"></div>
+<h3>Tablets &amp; iPads</h3><div class="device-grid" id="tablets"></div>
+<h3>Smart Devices</h3><div class="device-grid" id="smart"></div>
+<p class="small">Prices are illustrative sample prices in INR.</p>
+</section>
+
+<section id="calculator" class="card">
+<h2>Advanced Decision Calculator</h2>
+<h3>Select Three Devices to Compare</h3>
+<div class="device-grid">
+<div><label>Option 1</label><select id="name0"></select></div>
+<div><label>Option 2</label><select id="name1"></select></div>
+<div><label>Option 3</label><select id="name2"></select></div>
+</div>
+<h3>Device Prices (₹)</h3>
+<div class="device-grid">
+<div><label>Option 1 Price</label><input id="price0" type="number"></div>
+<div><label>Option 2 Price</label><input id="price1" type="number"></div>
+<div><label>Option 3 Price</label><input id="price2" type="number"></div>
+</div>
+<h3>Performance Rating (1-10)</h3>
+<div class="device-grid">
+<div><label>Option 1</label><input id="perf0" type="number" min="1" max="10"></div>
+<div><label>Option 2</label><input id="perf1" type="number" min="1" max="10"></div>
+<div><label>Option 3</label><input id="perf2" type="number" min="1" max="10"></div>
+</div>
+<h3>Usefulness Rating (1-10)</h3>
+<div class="device-grid">
+<div><label>Option 1</label><input id="use0" type="number" min="1" max="10"></div>
+<div><label>Option 2</label><input id="use1" type="number" min="1" max="10"></div>
+<div><label>Option 3</label><input id="use2" type="number" min="1" max="10"></div>
+</div>
+<h3>Criteria Weights</h3>
+<label>Price Importance</label><input type="number" id="wp" value="5" min="1" max="10">
+<label>Performance Importance</label><input type="number" id="wf" value="3" min="1" max="10">
+<label>Usefulness Importance</label><input type="number" id="wu" value="2" min="1" max="10">
+<button onclick="calculate()">Calculate Best Decision</button>
+<button onclick="resetAll()">Reset Values</button>
+<div id="results" class="result">Your results will appear here.</div>
+<canvas id="decisionChart" width="750" height="320"></canvas>
+</section>
+
+<section id="calculus" class="card">
+<h2>Calculus Optimization Calculator</h2>
+<h3>Profit Function</h3><div class="formula">P(x) = ax² + bx + c</div>
+<label>Enter a value</label><input type="number" id="ca" value="-2">
+<label>Enter b value</label><input type="number" id="cb" value="40">
+<label>Enter c value</label><input type="number" id="cc" value="10">
+<button onclick="optimize()">Find Maximum Profit</button>
+<div class="result" id="calcResult">Calculus result will appear here.</div>
+<canvas id="calcChart" width="750" height="320"></canvas>
+</section>
+
+<section id="about" class="card">
+<h2>About This Project</h2>
+<p>DecisionLab Pro demonstrates mathematical decision-making using real-world electronic devices.</p>
+<h3>Mathematical Concepts</h3>
+<ul style="margin-left:22px;line-height:2">
+<li>Weighted Score Method</li><li>Linear Mathematical Models</li><li>Differentiation</li><li>Optimization</li><li>Maximum and Minimum Values</li><li>Graphical Representation</li>
+</ul>
+<h3>Conclusion</h3>
+<p>Mathematical decision-making provides a systematic way to compare alternatives. This project combines price, performance and usefulness to identify the best alternative using mathematical concepts.</p>
+</section>
+
+<section id="college" class="college-card">
+<h2>Institution &amp; Faculty Details</h2>
+<h3>Nehru Institute of Technology</h3>
+<p>Department of Information Technology</p>
+<p>Calculus for Engineers | Mathematics Mini Project</p>
+<div class="faculty">
+<div><h3>Principal</h3><p><b>Dr. M. Sivaraja</b></p></div>
+<div><h3>HOD</h3><p><b>Dr.K. Parimala Gandhi</b></p></div>
+<div><h3>Subject Faculty</h3><p><b>Dr. Amali Theresa</b></p><p class="small">Calculus for Engineers</p></div>
+</div>
+
+<!-- GROUP NAME AND SUBMITTED STUDENTS -->
+<div class="group-details">
+<h2>Group Name: EMPERORS</h2>
+<h3>Submitted By:</h3>
+<ul>
+<li>S. EZHILAN</li>
+<li>S. GOPIKA</li>
+<li>K. HARISH</li>
+<li>C. HARSHAN</li>
+<li>A. HENCITTA</li>
+</ul>
+</div>
+</section>
+</div>
+
+<footer>
+<h3>DecisionLab Pro</h3>
+<p>Nehru Institute of Technology</p>
+<p>Department of Information Technology</p>
+<p>Mathematics Mini Project | B.Tech IT</p>
+<p>Principal: Dr. M. Sivaraja</p>
+<p>HOD: Dr. K. Parimala Gandhi</p>
+<p>Subject Faculty: Dr. Amali Theresa</p>
+<p class="small">Academic Project | 2026</p>
+</footer>
+
+<script>
+const devices=[
+{name:"Samsung Galaxy S25",category:"mobile",price:74999,performance:9,usefulness:9},
+{name:"iPhone 16",category:"mobile",price:69900,performance:9,usefulness:9},
+{name:"OnePlus 13",category:"mobile",price:69999,performance:9,usefulness:9},
+{name:"Google Pixel 9",category:"mobile",price:64999,performance:8,usefulness:9},
+{name:"Redmi Note 14 Pro",category:"mobile",price:24999,performance:7,usefulness:8},
+{name:"HP Pavilion 15",category:"laptop",price:55990,performance:8,usefulness:9},
+{name:"Dell Inspiron 15",category:"laptop",price:52990,performance:8,usefulness:9},
+{name:"Lenovo IdeaPad Slim 3",category:"laptop",price:34789,performance:8,usefulness:10},
+{name:"ASUS Vivobook 15",category:"laptop",price:45990,performance:8,usefulness:9},
+{name:"Apple iPad 11th Gen",category:"tablet",price:34900,performance:9,usefulness:9},
+{name:"Samsung Galaxy Tab S10 FE",category:"tablet",price:36999,performance:8,usefulness:9},
+{name:"Redmi Pad 2",category:"tablet",price:16999,performance:7,usefulness:8},
+{name:"Apple Watch SE",category:"smart",price:24900,performance:8,usefulness:8},
+{name:"Samsung Galaxy Watch 7",category:"smart",price:24999,performance:8,usefulness:8},
+{name:"Amazon Echo Show 8",category:"smart",price:14999,performance:7,usefulness:8}
+];
+
+function showDevices(){
+ const categories={mobile:"mobiles",laptop:"laptops",tablet:"tablets",smart:"smart"};
+ Object.keys(categories).forEach(category=>{
+  const filtered=devices.filter(d=>d.category===category);
+  document.getElementById(categories[category]).innerHTML=filtered.map(d=>`
+   <div class="device"><h3>${d.name}</h3>
+   <div class="price">₹${d.price.toLocaleString("en-IN")}</div>
+   <p>Performance: ${d.performance}/10</p><p>Usefulness: ${d.usefulness}/10</p>
+   <button onclick="loadDevice(${devices.indexOf(d)})">Use This Device</button></div>`).join("");
+ });
+}
+function loadDevice(i,slot){
+ const d=devices[i];
+ if(slot===undefined){slot=[0,1,2].find(j=>document.getElementById("name"+j).value==="");if(slot===undefined)slot=0;}
+ document.getElementById("name"+slot).value=d.name;updateFields(slot);
+ document.getElementById("calculator").scrollIntoView({behavior:"smooth"});
+}
+function updateFields(i){
+ const d=devices.find(x=>x.name===document.getElementById("name"+i).value);
+ if(!d)return;
+ document.getElementById("price"+i).value=d.price;
+ document.getElementById("perf"+i).value=d.performance;
+ document.getElementById("use"+i).value=d.usefulness;
+}
+function setupSelectors(){
+ [0,1,2].forEach(i=>{
+  const select=document.getElementById("name"+i);
+  select.innerHTML='<option value="">Select a device</option>'+devices.map(d=>`<option value="${d.name}">${d.name}</option>`).join("");
+  select.addEventListener("change",()=>updateFields(i));
+ });
+}
+function getValue(id){return Number(document.getElementById(id).value);}
+function calculate(){
+ const names=[0,1,2].map(i=>document.getElementById("name"+i).value);
+ const prices=[0,1,2].map(i=>getValue("price"+i));
+ const perf=[0,1,2].map(i=>getValue("perf"+i));
+ const useful=[0,1,2].map(i=>getValue("use"+i));
+ const wp=getValue("wp"),wf=getValue("wf"),wu=getValue("wu");
+ if(names.some(n=>!n)||new Set(names).size!==3||
+ prices.some(p=>!Number.isFinite(p)||p<=0)||
+ perf.some(p=>!Number.isInteger(p)||p<1||p>10)||
+ useful.some(u=>!Number.isInteger(u)||u<1||u>10)||
+ [wp,wf,wu].some(w=>!Number.isInteger(w)||w<1||w>10)){
+  alert("Please select three different devices and enter valid values.");return;
+ }
+ const lowest=Math.min(...prices),totalWeight=wp+wf+wu;
+ const results=names.map((name,i)=>{
+  const priceScore=(lowest/prices[i])*10;
+  const score=(priceScore*wp+perf[i]*wf+useful[i]*wu)/totalWeight;
+  return{name,price:prices[i],priceScore,score};
+ }).sort((a,b)=>b.score-a.score);
+ let html=`<h2>Final Decision Results</h2><table><tr><th>Rank</th><th>Device</th><th>Price Score</th><th>Final Score</th></tr>`;
+ results.forEach((r,i)=>{html+=`<tr><td>${i+1}</td><td>${r.name}</td><td>${r.priceScore.toFixed(2)}</td><td>${r.score.toFixed(2)}/10</td></tr>`;});
+ html+=`</table><h3>Best Decision: ${results[0].name}</h3>
+ <p>Highest Score: <b>${results[0].score.toFixed(2)}/10</b></p>
+ <p>Lowest Price: ₹${lowest.toLocaleString("en-IN")}</p>
+ <p class="small">Results depend on entered prices, weights and ratings.</p>`;
+ document.getElementById("results").innerHTML=html;drawDecisionChart(results);
+}
+function drawDecisionChart(results){
+ const canvas=document.getElementById("decisionChart"),ctx=canvas.getContext("2d");
+ ctx.clearRect(0,0,750,320);
+ results.forEach((r,i)=>{
+  const h=r.score/10*220,x=100+i*220,y=250-h;
+  ctx.fillStyle="#3478d4";ctx.fillRect(x,y,100,h);
+  ctx.fillStyle="#17233c";ctx.font="14px Arial";ctx.textAlign="center";
+  ctx.fillText(r.name.substring(0,16),x+50,275);ctx.fillText(r.score.toFixed(2),x+50,y-10);
+ });
+ ctx.beginPath();ctx.moveTo(35,250);ctx.lineTo(715,250);ctx.strokeStyle="#777";ctx.stroke();
+}
+function optimize(){
+ const a=getValue("ca"),b=getValue("cb"),c=getValue("cc");
+ if(![a,b,c].every(Number.isFinite)||a>=0){alert("For maximum profit, enter a negative a value.");return;}
+ const x=-b/(2*a),profit=a*x*x+b*x+c;
+ document.getElementById("calcResult").innerHTML=`
+ <h3>Optimization Result</h3><p>Function: P(x) = ${a}x² + ${b}x + ${c}</p>
+ <p>First Derivative: P'(x) = ${2*a}x + ${b}</p><p>Stationary Point: x = ${x.toFixed(2)}</p>
+ <p>Maximum Profit: ${profit.toFixed(2)}</p><p>Second Derivative: ${2*a}</p>
+ <p>Since the second derivative is negative, the point is a maximum.</p>`;
+ drawCalculusChart(a,b,c,x);
+}
+function drawCalculusChart(a,b,c,optimum){
+ const canvas=document.getElementById("calcChart"),ctx=canvas.getContext("2d");
+ ctx.clearRect(0,0,750,320);
+ const points=[];
+ for(let i=0;i<=100;i++){const x=optimum-10+i*.2;points.push({x,y:a*x*x+b*x+c});}
+ const minY=Math.min(...points.map(p=>p.y)),maxY=Math.max(...points.map(p=>p.y)),range=maxY-minY||1;
+ ctx.beginPath();
+ points.forEach((p,i)=>{const px=35+i*680/100,py=260-(p.y-minY)/range*210;if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);});
+ ctx.strokeStyle="#2874cc";ctx.lineWidth=3;ctx.stroke();
+ const py=260-(a*optimum*optimum+b*optimum+c-minY)/range*210;
+ ctx.beginPath();ctx.arc(375,py,7,0,Math.PI*2);ctx.fillStyle="#e04b4b";ctx.fill();
+ ctx.fillStyle="#17233c";ctx.font="14px Arial";ctx.fillText("Maximum Point",385,py-12);
+}
+function resetAll(){
+ if(!confirm("Reset all values?"))return;
+ [0,1,2].forEach(i=>{
+  document.getElementById("name"+i).selectedIndex=0;
+  ["price","perf","use"].forEach(k=>document.getElementById(k+i).value="");
+ });
+ document.getElementById("wp").value=5;document.getElementById("wf").value=3;document.getElementById("wu").value=2;
+ document.getElementById("results").innerHTML="Your results will appear here.";
+ document.getElementById("calcResult").innerHTML="Calculus result will appear here.";
+ ["decisionChart","calcChart"].forEach(id=>{const canvas=document.getElementById(id);canvas.getContext("2d").clearRect(0,0,canvas.width,canvas.height);});
+}
+showDevices();setupSelectors();
+</script>
+</body>
+</html>
